@@ -169,6 +169,7 @@ h1, h2, p { margin-top: 0; }
 .gallery[hidden] { display: none; }
 .gallery-title { color: var(--forest); font-weight: 500; font-size: clamp(1.8rem, 3.5vw, 2.7rem); margin: -2.3rem 0 1.7rem; letter-spacing: -.04em; }
 .gallery-title em { color: var(--gold); font-style: normal; font-weight: 400; }
+.gallery-disclaimer { max-width: 760px; margin: 0 0 1.4rem; color: var(--muted); font-size: .72rem; line-height: 1.9; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .gallery-item { margin: 0; overflow: hidden; background: #e9e5da; }
 .gallery-item img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
