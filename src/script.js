@@ -6,38 +6,84 @@
     link.href = whatsappUrl;
   });
 
-  const gallery = document.querySelector('#gallery');
   const galleryGrid = document.querySelector('#gallery-grid');
+  if (!galleryGrid) return;
 
-  if (!gallery || !galleryGrid) return;
+  const dialog = document.querySelector('#photo-viewer');
+  const viewerImage = document.querySelector('#viewer-image');
+  const viewerCaption = document.querySelector('#viewer-caption');
+  const viewerCount = document.querySelector('#viewer-count');
+  const photos = [];
+  let activeIndex = 0;
+
+  const showPhoto = (index) => {
+    activeIndex = (index + photos.length) % photos.length;
+    const photo = photos[activeIndex];
+    viewerImage.src = photo.src;
+    viewerImage.alt = photo.alt;
+    viewerCaption.textContent = photo.caption;
+    viewerCount.textContent = `${activeIndex + 1} / ${photos.length}`;
+  };
 
   fetch('/gallery.json')
     .then((response) => (response.ok ? response.json() : []))
     .then((items) => {
-      if (!Array.isArray(items) || items.length === 0) return;
+      if (!Array.isArray(items)) return;
 
-      items.filter((item) => item && typeof item.src === 'string').forEach((item) => {
-        const figure = document.createElement('figure');
-        figure.className = 'gallery-item';
+      items.filter((item) => item && typeof item.src === 'string').forEach((item, index) => {
+        const photo = {
+          src: item.src,
+          alt: typeof item.alt === 'string' ? item.alt : 'جلسة تصوير توضيحية في جولف سيشن',
+          caption: typeof item.caption === 'string' ? item.caption : '',
+        };
+        photos.push(photo);
+
+        const button = document.createElement('button');
+        button.className = 'gallery-item';
+        button.type = 'button';
+        button.setAttribute('aria-label', `عرض الصورة ${index + 1}: ${photo.alt}`);
 
         const image = document.createElement('img');
-        image.src = item.src;
-        image.alt = typeof item.alt === 'string' ? item.alt : 'جلسة تصوير في جولف سيشن';
+        image.src = photo.src;
+        image.alt = photo.alt;
         image.loading = 'lazy';
         image.decoding = 'async';
+        button.appendChild(image);
 
-        figure.appendChild(image);
-        if (typeof item.caption === 'string' && item.caption.trim()) {
-          const caption = document.createElement('figcaption');
-          caption.textContent = item.caption;
-          figure.appendChild(caption);
+        if (photo.caption) {
+          const caption = document.createElement('span');
+          caption.className = 'gallery-caption';
+          caption.textContent = photo.caption;
+          button.appendChild(caption);
         }
-        galleryGrid.appendChild(figure);
-      });
 
-      if (galleryGrid.childElementCount > 0) gallery.hidden = false;
+        button.addEventListener('click', () => {
+          showPhoto(index);
+          if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+        });
+        galleryGrid.appendChild(button);
+      });
     })
     .catch(() => {
-      // The gallery stays hidden until real photos are supplied.
+      // The page remains usable; image cards appear when gallery data is available.
     });
+
+  if (!dialog) return;
+  dialog.querySelector('.viewer-close').addEventListener('click', () => dialog.close());
+  dialog.querySelector('.viewer-prev').addEventListener('click', () => showPhoto(activeIndex - 1));
+  dialog.querySelector('.viewer-next').addEventListener('click', () => showPhoto(activeIndex + 1));
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  let touchStartX = null;
+  dialog.addEventListener('touchstart', (event) => {
+    touchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+  dialog.addEventListener('touchend', (event) => {
+    if (touchStartX === null) return;
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 48) showPhoto(activeIndex + (delta > 0 ? -1 : 1));
+    touchStartX = null;
+  }, { passive: true });
 })();
