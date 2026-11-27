@@ -94,8 +94,8 @@ h1, h2, p { margin-top: 0; }
 .gallery-teaser-copy h2 em { color: var(--gold); font-style: normal; font-weight: 400; }
 .gallery-teaser-copy > p:not(.eyebrow) { max-width: 390px; color: var(--muted); font-size: .84rem; line-height: 2; }
 .gallery-teaser-copy .button { margin-top: .5rem; }
-.gallery-teaser-card { display: block; position: relative; min-height: 340px; overflow: hidden; color: white; background: #d6ddcf; text-decoration: none; }
-.gallery-teaser-card > img { display: block; width: 100%; height: 100%; min-height: 340px; object-fit: cover; transition: transform .5s ease; }
+.gallery-teaser-card { display: block; position: relative; min-height: 340px; aspect-ratio: 4 / 3; overflow: hidden; color: white; background: #d6ddcf; text-decoration: none; }
+.gallery-teaser-card > img { display: block; width: 100%; height: 100%; min-height: 340px; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .5s ease; }
 .gallery-teaser-card:hover > img { transform: scale(1.035); }
 .gallery-teaser-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: .25rem; padding: 1.5rem; background: linear-gradient(transparent 35%, rgba(13, 35, 29, .78)); }
 .gallery-teaser-overlay > span { font-size: .67rem; }

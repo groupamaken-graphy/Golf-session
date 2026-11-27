@@ -46,7 +46,10 @@
         const image = document.createElement('img');
         image.src = photo.src;
         image.alt = photo.alt;
+        image.width = 1200;
+        image.height = 900;
         image.loading = 'lazy';
+        image.fetchPriority = 'low';
         image.decoding = 'async';
         button.appendChild(image);
 
