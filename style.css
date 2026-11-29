@@ -172,6 +172,25 @@ h1, h2, p { margin-top: 0; }
 .map-link { display: inline-flex; align-items: center; gap: .65rem; margin-top: 1.35rem; color: var(--forest); font-size: .73rem; font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--gold); padding-bottom: .3rem; }
 .map-link span { color: var(--gold); }
 
+.faq { padding-block: 5rem 5.5rem; border-top: 1px solid var(--line); }
+.faq-heading { margin-bottom: 2rem; }
+.faq-heading h2 { margin: 0 0 .6rem; color: var(--forest); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 500; letter-spacing: -.05em; }
+.faq-heading h2 em { color: var(--gold); font-style: normal; font-weight: 400; }
+.faq-heading > p:last-child { color: var(--muted); font-size: .82rem; }
+.faq-list { border-top: 1px solid var(--line); }
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.25rem .25rem; color: var(--forest); cursor: pointer; list-style: none; font-size: .9rem; font-weight: 600; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::marker { content: ''; }
+.faq-item summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.faq-toggle { position: relative; flex: 0 0 28px; width: 28px; height: 28px; border: 1px solid rgba(168,137,83,.55); border-radius: 50%; }
+.faq-toggle::before, .faq-toggle::after { content: ''; position: absolute; top: 50%; left: 50%; width: 11px; height: 1px; background: var(--gold); transform: translate(-50%, -50%); transition: transform .2s ease; }
+.faq-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+.faq-item[open] .faq-toggle::after { transform: translate(-50%, -50%) rotate(0); }
+.faq-answer { padding: 0 0 1.2rem; color: var(--muted); font-size: .8rem; line-height: 2.1; }
+.faq-answer p { margin: 0; }
+.faq-answer a { display: inline-block; margin-top: .5rem; color: var(--forest); font-weight: 600; text-decoration-color: var(--gold); text-underline-offset: .25em; }
+
 .closing { padding-block: 6rem 6.5rem; text-align: center; display: flex; align-items: center; flex-direction: column; }
 .closing .eyebrow { justify-content: center; }
 .closing h2 { font-size: clamp(2.5rem, 5vw, 4.2rem); margin-bottom: 1.5rem; }
@@ -217,6 +236,8 @@ h1, h2, p { margin-top: 0; }
   .location { padding-block: 3.8rem 4rem; }
   .location-card { padding: 1.6rem; }
   .location-card address { font-size: .85rem; }
+  .faq { padding-block: 3.8rem 4.2rem; }
+  .faq-item summary { padding-block: 1rem; font-size: .82rem; }
   .closing { padding-block: 4.4rem 4.8rem; }
   .site-footer { flex-wrap: wrap; padding: 1.2rem 1.1rem; }
   .site-footer p { order: 1; width: 100%; text-align: center; }
