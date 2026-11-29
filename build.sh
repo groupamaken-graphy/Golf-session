@@ -16,5 +16,6 @@ cp public/robots.txt dist/robots.txt
 cp src/gallery/index.html dist/gallery/index.html
 if [ -d src/images ]; then
   cp -R src/images dist/images
+  rm -rf images
   cp -R src/images images
 fi

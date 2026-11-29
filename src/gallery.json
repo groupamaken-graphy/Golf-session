@@ -1,31 +1,43 @@
 [
   {
     "src": "/images/garden-canopy.webp",
+    "thumbnail": "/images/responsive/garden-canopy-card-480.webp",
+    "srcset": "/images/responsive/garden-canopy-card-480.webp 480w, /images/responsive/garden-canopy-card-800.webp 800w, /images/garden-canopy.webp 1067w",
     "alt": "مسطح أخضر واسع تحت ظلال الأشجار في حديقة الجولف بمدينة نصر",
     "caption": "مساحة خضراء هادئة تحت الأشجار."
   },
   {
     "src": "/images/garden-pathway.webp",
+    "thumbnail": "/images/responsive/garden-pathway-card-480.webp",
+    "srcset": "/images/responsive/garden-pathway-card-480.webp 480w, /images/responsive/garden-pathway-card-800.webp 800w, /images/garden-pathway.webp 1067w",
     "alt": "ممشى مرصوف تحيط به الأشجار والمسطحات الخضراء في الحديقة",
     "caption": "ممشى الحديقة بين الأشجار."
   },
   {
     "src": "/images/garden-curved-lawn.webp",
+    "thumbnail": "/images/responsive/garden-curved-lawn-card-480.webp",
+    "srcset": "/images/responsive/garden-curved-lawn-card-480.webp 480w, /images/responsive/garden-curved-lawn-card-800.webp 800w, /images/garden-curved-lawn.webp 1067w",
     "alt": "منظر للمسطحات الخضراء والممر المنحني داخل الحديقة",
     "caption": "ممر منحني وسط المساحات الخضراء."
   },
   {
     "src": "/images/garden-walkway.webp",
+    "thumbnail": "/images/responsive/garden-walkway-card-480.webp",
+    "srcset": "/images/responsive/garden-walkway-card-480.webp 480w, /images/responsive/garden-walkway-card-800.webp 800w, /images/garden-walkway.webp 1066w",
     "alt": "ممشى هادئ تحيط به الأشجار والمروج في حديقة الجولف",
     "caption": "طريق هادئ تحيط به الأشجار."
   },
   {
     "src": "/images/garden-sunset-lawn.webp",
+    "thumbnail": "/images/responsive/garden-sunset-lawn-card-480.webp",
+    "srcset": "/images/responsive/garden-sunset-lawn-card-480.webp 480w, /images/responsive/garden-sunset-lawn-card-800.webp 800w, /images/garden-sunset-lawn.webp 1600w",
     "alt": "أشعة الشمس بين الأشجار فوق مساحة عشبية في حديقة جولف سيشن",
     "caption": "ضوء الشمس بين أشجار الحديقة."
   },
   {
     "src": "/images/garden-circular-lawn.webp",
+    "thumbnail": "/images/responsive/garden-circular-lawn-card-480.webp",
+    "srcset": "/images/responsive/garden-circular-lawn-card-480.webp 480w, /images/responsive/garden-circular-lawn-card-800.webp 800w, /images/garden-circular-lawn.webp 1600w",
     "alt": "مساحات عشبية وممرات دائرية منسقة بين الأشجار في حديقة الجولف",
     "caption": "تنسيق دائري للممرات والمسطحات الخضراء."
   }

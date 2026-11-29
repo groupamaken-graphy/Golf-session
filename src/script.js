@@ -45,6 +45,8 @@
       items.filter((item) => item && typeof item.src === 'string').forEach((item, index) => {
         const photo = {
           src: item.src,
+          thumbnail: typeof item.thumbnail === 'string' ? item.thumbnail : item.src,
+          srcset: typeof item.srcset === 'string' ? item.srcset : '',
           alt: typeof item.alt === 'string' ? item.alt : 'جلسة تصوير توضيحية في جولف سيشن',
           caption: typeof item.caption === 'string' ? item.caption : '',
         };
@@ -56,12 +58,14 @@
         button.setAttribute('aria-label', `عرض الصورة ${index + 1}: ${photo.alt}`);
 
         const image = document.createElement('img');
-        image.src = photo.src;
+        image.src = photo.thumbnail;
+        if (photo.srcset) image.srcset = photo.srcset;
+        image.sizes = '(max-width: 560px) calc((100vw - 2.9rem) / 2), (max-width: 760px) calc((560px - .65rem) / 2), (max-width: 1160px) calc((100vw - 4.5rem) / 3), 360px';
         image.alt = photo.alt;
-        image.width = 1200;
-        image.height = 900;
-        image.loading = 'lazy';
-        image.fetchPriority = 'low';
+        image.width = 800;
+        image.height = 600;
+        image.loading = index < 2 ? 'eager' : 'lazy';
+        image.fetchPriority = index < 2 ? 'high' : 'low';
         image.decoding = 'async';
         button.appendChild(image);
 
